@@ -42,6 +42,98 @@ export const ceilingProject = {
   ],
 };
 
+const nimesPhotoDirectory = "/images/realisations/nimes-cuisine-salle-deau";
+
+export const nimesProject = {
+  title: "Petits travaux de cuisine et de salle d’eau",
+  location: "Nîmes · Gard",
+  description:
+    "Une plaque à induction remplacée, une prise pour le micro-ondes, un miroir de nouveau éclairé, un sèche-serviettes et des joints sanitaires refaits.",
+  photos: [
+    {
+      image: `${nimesPhotoDirectory}/prise-micro-ondes.webp`,
+      title: "Micro-ondes dans sa niche",
+      alt: "Micro-ondes branché à la prise posée au fond de la niche du meuble de cuisine.",
+      label: "Cuisine · Après intervention",
+      caption: "Pose d’une prise à la place du point lumineux qui pendait dans la niche du meuble.",
+      width: 1440,
+      height: 1080,
+    },
+    {
+      image: `${nimesPhotoDirectory}/cuisine-avant-reconstitue.webp`,
+      title: "Cuisine avec l’ancienne plaque",
+      alt: "Vue de la cuisine avec le micro-ondes sur le plan de travail et l’ancienne plaque Amica réintégrée à l’image.",
+      label: "Cuisine · Avant reconstitué",
+      caption: "Avant reconstitué à partir des photos du chantier. L’ancienne plaque a été réintégrée à la vue de la cuisine.",
+      width: 1440,
+      height: 1048,
+    },
+    {
+      image: `${nimesPhotoDirectory}/plaque-induction.webp`,
+      title: "Plaque à induction deux feux",
+      alt: "Plaque noire à deux foyers encastrée dans le plan de travail marbré.",
+      label: "Cuisine · Après intervention",
+      caption: "Remplacement de la plaque à induction deux feux.",
+      width: 1080,
+      height: 1440,
+    },
+    {
+      image: `${nimesPhotoDirectory}/miroir-interrupteur-prise.webp`,
+      title: "Miroir éclairé, interrupteur et prise",
+      alt: "Miroir de salle d’eau allumé avec l’interrupteur et la prise installés à sa droite.",
+      label: "Salle d’eau · Image tirée de la vidéo après intervention",
+      caption: "Pose d’un interrupteur pour rétablir l’éclairage du miroir et d’une prise dans l’emplacement inférieur.",
+      width: 1051,
+      height: 1440,
+    },
+    {
+      image: `${nimesPhotoDirectory}/seche-serviettes-avant-pose.webp`,
+      title: "Emplacement du sèche-serviettes",
+      alt: "Mur de la salle d’eau avec les points de fixation et la boîte de raccordement visibles.",
+      label: "Salle d’eau · Avant la pose",
+      caption: "Emplacement du radiateur et arrivée électrique existante avant la pose.",
+      width: 1080,
+      height: 1440,
+    },
+    {
+      image: `${nimesPhotoDirectory}/seche-serviettes-installe.webp`,
+      title: "Sèche-serviettes électrique installé",
+      alt: "Radiateur sèche-serviettes blanc fixé au mur de la salle d’eau.",
+      label: "Salle d’eau · Après intervention",
+      caption: "Pose murale et raccordement du radiateur sèche-serviettes sur l’arrivée électrique existante.",
+      width: 1080,
+      height: 1440,
+    },
+    {
+      image: `${nimesPhotoDirectory}/joint-lavabo-apres.webp`,
+      title: "Nouveau joint du lavabo",
+      alt: "Lavabo blanc de face et nouveau joint le long du carrelage au fond et à gauche.",
+      label: "Salle d’eau · Après intervention",
+      caption: "Retrait du joint moisi et réfection complète du joint silicone sanitaire du lavabo.",
+      width: 1440,
+      height: 1080,
+    },
+    {
+      image: `${nimesPhotoDirectory}/joint-douche-preparation.webp`,
+      title: "Préparation du receveur de douche",
+      alt: "Jonction entre le receveur blanc et le carrelage gris avant la pose du nouveau joint.",
+      label: "Douche · Pendant l’intervention",
+      caption: "Grattage de l’ancien joint silicone moisi avant la réfection.",
+      width: 1080,
+      height: 1440,
+    },
+    {
+      image: `${nimesPhotoDirectory}/joint-douche-apres.webp`,
+      title: "Nouveau joint du receveur de douche",
+      alt: "Joint neuf visible entre le receveur blanc et les parois carrelées de la douche.",
+      label: "Douche · Après intervention",
+      caption: "Réfection complète du joint silicone sanitaire du receveur de douche.",
+      width: 1080,
+      height: 1440,
+    },
+  ],
+};
+
 export const illustrations = [
   {
     href: "/peinture",
@@ -75,5 +167,5 @@ export const illustrations = [
   },
 ].map((photo) => ({ ...photo, alt: photo.title, label: "Illustration de prestation", kind: "illustration" as const }));
 
-// Shared lightbox; provenance is visible for every image.
-export const gallery = [...ceilingProject.photos, ...illustrations];
+export const nimesPhotoOffset = ceilingProject.photos.length + illustrations.length;
+export const gallery = [...ceilingProject.photos, ...illustrations, ...nimesProject.photos];

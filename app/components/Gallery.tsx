@@ -17,7 +17,13 @@ import {
   X,
 } from "lucide-react";
 
-import { ceilingProject, gallery, illustrations } from "../data/gallery";
+import {
+  ceilingProject,
+  gallery,
+  illustrations,
+  nimesPhotoOffset,
+  nimesProject,
+} from "../data/gallery";
 
 export default function Gallery() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -28,6 +34,9 @@ export default function Gallery() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastOpenedIndex = useRef<number | null>(null);
   const isOpen = selectedIndex !== null;
+  const isNimesPhoto = selectedIndex !== null && selectedIndex >= nimesPhotoOffset;
+  const firstPhotoIndex = isNimesPhoto ? nimesPhotoOffset : 0;
+  const photoCount = isNimesPhoto ? nimesProject.photos.length : nimesPhotoOffset;
 
   /* =========================================================
      FERMETURE LIGHTBOX
@@ -53,8 +62,8 @@ export default function Gallery() {
 
     setZoom(1);
 
-    setSelectedIndex((selectedIndex + 1) % gallery.length);
-  }, [selectedIndex]);
+    setSelectedIndex(firstPhotoIndex + (selectedIndex - firstPhotoIndex + 1) % photoCount);
+  }, [firstPhotoIndex, photoCount, selectedIndex]);
 
   /* =========================================================
      IMAGE PRÉCÉDENTE
@@ -65,8 +74,8 @@ export default function Gallery() {
 
     setZoom(1);
 
-    setSelectedIndex((selectedIndex - 1 + gallery.length) % gallery.length);
-  }, [selectedIndex]);
+    setSelectedIndex(firstPhotoIndex + (selectedIndex - firstPhotoIndex - 1 + photoCount) % photoCount);
+  }, [firstPhotoIndex, photoCount, selectedIndex]);
 
   /* =========================================================
      ZOOM
@@ -193,7 +202,7 @@ export default function Gallery() {
   return (
     <section id="galerie" className="compact-gallery">
       <div className="site-container">
-        <div className="compact-gallery-heading"><p className="eyebrow">UNE RÉALISATION À SAINTE-ANASTASIE</p><span>Le soin du détail, en images.</span></div>
+        <div className="compact-gallery-heading"><h2 className="eyebrow">RÉALISATIONS</h2><span>Le soin du détail, en images.</span></div>
         <article
           aria-labelledby="ceiling-project-title"
           className="project-feature"
@@ -292,38 +301,44 @@ export default function Gallery() {
               Voir les 3 photos et leurs détails{" "}
               <Plus size={18} aria-hidden="true" />
             </summary>
-            <div className="project-photo-grid">
-              {ceilingProject.photos.map((photo, index) => (
-                <figure key={photo.image}>
-                  <button
-                    ref={(element) => {
-                      cardButtonRefs.current[index] = element;
-                    }}
-                    type="button"
-                    aria-haspopup="dialog"
-                    aria-label={`Agrandir la réalisation : ${photo.title}`}
-                    onClick={() => openGallery(index)}
-                    className="project-photo-button"
-                  >
-                    <Image
-                      src={photo.image}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      sizes="(max-width: 767px) 100vw, 33vw"
-                      className="h-auto w-full"
-                    />
-                    <span>
-                      Voir la photo en entier{" "}
-                      <Maximize2 size={16} aria-hidden="true" />
-                    </span>
-                  </button>
-                  <figcaption>
-                    <strong>{photo.title}</strong>
-                    {photo.caption}
-                  </figcaption>
-                </figure>
-              ))}
+            <ProjectPhotos
+              photos={ceilingProject.photos}
+              offset={0}
+              buttonRefs={cardButtonRefs}
+              onOpen={openGallery}
+            />
+          </details>
+        </article>
+        <article className="project-feature nimes-project" aria-labelledby="nimes-project-title">
+          <div className="project-showcase">
+            <Image
+              src={nimesProject.photos[0].image}
+              alt={nimesProject.photos[0].alt}
+              width={nimesProject.photos[0].width}
+              height={nimesProject.photos[0].height}
+              sizes="(max-width: 767px) 100vw, 290px"
+              className="nimes-project-cover"
+            />
+            <div className="project-story">
+              <span className="project-location">{nimesProject.location}</span>
+              <h3 id="nimes-project-title">{nimesProject.title}</h3>
+              <p>{nimesProject.description}</p>
+            </div>
+          </div>
+          <details className="project-photo-details">
+            <summary>
+              Voir le chantier de Nîmes <Plus size={18} aria-hidden="true" />
+            </summary>
+            <ProjectPhotos
+              photos={nimesProject.photos}
+              offset={nimesPhotoOffset}
+              buttonRefs={cardButtonRefs}
+              onOpen={openGallery}
+            />
+            <div className="nimes-project-contact">
+              <Link href="/#devis" className="text-link">
+                Demander un devis <ChevronRight size={18} aria-hidden="true" />
+              </Link>
             </div>
           </details>
         </article>
@@ -424,7 +439,7 @@ export default function Gallery() {
                 <p className="mt-0.5 text-xs text-white/55">
                   {gallery[selectedIndex].label}
                   {" · "}
-                  {selectedIndex + 1} / {gallery.length}
+                  {selectedIndex - firstPhotoIndex + 1} / {photoCount}
                 </p>
               </div>
 
@@ -607,6 +622,57 @@ type LightboxButtonProps = {
   danger?: boolean;
   buttonRef?: RefObject<HTMLButtonElement | null>;
 };
+
+function ProjectPhotos({
+  photos,
+  offset,
+  buttonRefs,
+  onOpen,
+}: {
+  photos: typeof nimesProject.photos;
+  offset: number;
+  buttonRefs: RefObject<Array<HTMLButtonElement | null>>;
+  onOpen: (index: number) => void;
+}) {
+  return (
+    <div className="project-photo-grid">
+      {photos.map((photo, position) => {
+        const index = offset + position;
+
+        return (
+          <figure key={photo.image}>
+            <button
+              ref={(element) => {
+                buttonRefs.current[index] = element;
+              }}
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={`Agrandir la réalisation : ${photo.title}`}
+              onClick={() => onOpen(index)}
+              className="project-photo-button"
+            >
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(max-width: 767px) 100vw, 33vw"
+                className="h-auto w-full"
+              />
+              <span>
+                Voir la photo en entier <Maximize2 size={16} aria-hidden="true" />
+              </span>
+            </button>
+            <figcaption>
+              <strong>{photo.title}</strong>
+              {photo.caption}
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
 
 function LightboxButton({
   label,

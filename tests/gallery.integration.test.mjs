@@ -76,7 +76,7 @@ test("real project and illustration gallery", async t => {
         assert.match(img.className, /h-auto w-full/);
         assert.doesNotMatch(img.className, /object-cover/);
       }
-      assert.equal(document.querySelectorAll('[aria-haspopup="dialog"]').length, 9);
+      assert.equal(document.querySelectorAll('[aria-haspopup="dialog"]').length, 18);
       assert.deepEqual([...document.querySelectorAll('a[aria-label^="Voir les prestations :"]')].map(a => a.getAttribute("href")), ["/peinture", "/menuiserie", "/electricite", "/plomberie", "/entretien-piscine", "/depannage"]);
       assert.match(document.body.textContent, /non des photos de chantiers réalisés/);
       assert.match(article.textContent, /Avant — reconstitution illustrative/);
@@ -128,6 +128,29 @@ test("real project and illustration gallery", async t => {
       assert.match(document.querySelector('[role="dialog"] img').src, /realisation1.jpg/);
       assert.match(document.querySelector('[role="dialog"]').textContent, /Illustration de prestation · 4 \/ 9/);
       await key("Escape");
+    });
+    await t.test("the Nîmes project opens its own photo series and links to the quote form", async () => {
+      const article = document.querySelector('[aria-labelledby="nimes-project-title"]');
+      const details = article.querySelector("details");
+      assert.equal(details.open, false);
+      assert.equal(details.querySelectorAll("figure").length, 9);
+      assert.equal(details.querySelector("a").getAttribute("href"), "/#devis");
+      assert.match(article.querySelector("img").src, /prise-micro-ondes\.webp/);
+      details.open = true;
+
+      await click("Agrandir la réalisation : Cuisine avec l’ancienne plaque");
+      const dialog = () => document.querySelector('[role="dialog"]');
+      assert.match(dialog().textContent, /Avant reconstitué · 2 \/ 9/);
+      assert.match(dialog().querySelector("img").src, /cuisine-avant-reconstitue\.webp/);
+      await key("ArrowLeft");
+      await key("ArrowLeft");
+      assert.match(dialog().textContent, /9 \/ 9/);
+      assert.match(dialog().querySelector("img").src, /joint-douche-apres\.webp/);
+      await key("ArrowRight");
+      assert.match(dialog().querySelector("img").src, /prise-micro-ondes\.webp/);
+      await key("Escape");
+      await act(async () => new Promise(resolve => setTimeout(resolve, 25)));
+      assert.equal(document.activeElement.getAttribute("aria-label"), "Agrandir la réalisation : Cuisine avec l’ancienne plaque");
     });
   } finally { await act(async () => root.unmount()); dom.window.close(); }
 });

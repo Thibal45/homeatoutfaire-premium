@@ -412,6 +412,35 @@
   font-size: 12px;
   padding: 12px 20px;
 }
+.compact-gallery .nimes-project {
+  margin-top: 12px;
+}
+.compact-gallery .nimes-project .project-showcase {
+  grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+  gap: 20px;
+  padding: 16px 20px;
+}
+.nimes-project-cover {
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+}
+.compact-gallery .nimes-project .project-story {
+  padding: 0;
+}
+.compact-gallery .nimes-project .project-location {
+  margin: 0;
+}
+.compact-gallery .nimes-project .project-story h3 {
+  margin-top: 7px;
+}
+.nimes-project .project-story > p {
+  margin-top: 8px;
+  color: #4a606b;
+}
+.nimes-project-contact {
+  padding: 0 22px 18px;
+}
 .compact-gallery .illustration-details {
   margin-top: 12px;
   border-color: #ffffff24;
@@ -1858,6 +1887,11 @@
   .compact-gallery .project-photo-details > summary {
     padding: 11px 17px;
     font-size: 12px;
+  }
+  .compact-gallery .nimes-project .project-showcase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
   }
   .compact-gallery .illustration-details {
     margin-top: 9px;
