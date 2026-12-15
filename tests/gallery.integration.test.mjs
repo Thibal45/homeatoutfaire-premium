@@ -76,7 +76,7 @@ test("real project and illustration gallery", async t => {
         assert.match(img.className, /h-auto w-full/);
         assert.doesNotMatch(img.className, /object-cover/);
       }
-      assert.equal(document.querySelectorAll('[aria-haspopup="dialog"]').length, 20);
+      assert.equal(document.querySelectorAll('[aria-haspopup="dialog"]').length, 24);
       assert.deepEqual([...document.querySelectorAll('a[aria-label^="Voir les prestations :"]')].map(a => a.getAttribute("href")), ["/peinture", "/menuiserie", "/electricite", "/plomberie", "/entretien-piscine", "/depannage"]);
       assert.match(document.body.textContent, /non des photos de chantiers réalisés/);
       assert.match(article.textContent, /Avant — reconstitution illustrative/);
@@ -155,14 +155,29 @@ test("real project and illustration gallery", async t => {
     await t.test("the Alès report has a video and navigation stays within its photos", async () => {
       const article = document.getElementById("chantier-ales");
       const details = article.querySelector("details");
-      assert.equal(details.querySelectorAll("figure").length, 2);
+      assert.equal(details.querySelectorAll("figure").length, 3);
       assert.match(details.querySelector("video source").src, /ales-serrure\/essai-serrure\.mp4$/);
       details.open = true;
-      await click("Agrandir la réalisation : Porte vue de l’extérieur");
+      await click("Agrandir la réalisation : Porte ouverte après l’intervention");
       await key("ArrowLeft");
       const dialog = document.querySelector('[role="dialog"]');
-      assert.match(dialog.textContent, /Après le remplacement · 1 \/ 2/);
-      assert.match(dialog.querySelector("img").src, /serrure-remplacee\.jpg$/);
+      assert.match(dialog.textContent, /Vue extérieure · 3 \/ 3/);
+      assert.match(dialog.querySelector("img").src, /porte-fermee\.jpg$/);
+      await key("Escape");
+    });
+    await t.test("the terrace report labels all phases and keeps its photos together", async () => {
+      const article = document.getElementById("chantier-marche-terrasse");
+      assert.match(article.textContent, /Sainte-Anastasie/);
+      const details = article.querySelector("details");
+      details.open = true;
+      assert.equal(details.querySelectorAll("figure").length, 3);
+      await click("Agrandir la réalisation : Contremarche avant la réfection");
+      const dialog = () => document.querySelector('[role="dialog"]');
+      assert.match(dialog().textContent, /Avant les travaux · 2 \/ 3/);
+      await key("ArrowRight");
+      assert.match(dialog().textContent, /Pendant les travaux · 3 \/ 3/);
+      await key("ArrowRight");
+      assert.match(dialog().textContent, /Après les travaux · 1 \/ 3/);
       await key("Escape");
     });
   } finally { await act(async () => root.unmount()); dom.window.close(); }

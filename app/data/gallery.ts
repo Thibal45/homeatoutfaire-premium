@@ -148,6 +148,15 @@ const alesProject = {
   video: `${alesMediaDirectory}/essai-serrure.mp4`,
   photos: [
     {
+      image: `${alesMediaDirectory}/porte-ouverte.jpg`,
+      title: "Porte ouverte après l’intervention",
+      alt: "Porte blanche de l’immeuble entrouverte après le dépannage à Alès.",
+      label: "Alès · Après l’ouverture",
+      caption: "La porte a été ouverte sans être endommagée.",
+      width: 1200,
+      height: 1600,
+    },
+    {
       image: `${alesMediaDirectory}/serrure-remplacee.jpg`,
       title: "Serrure remplacée",
       alt: "Serrure noire montée sur la face intérieure de la porte.",
@@ -164,6 +173,46 @@ const alesProject = {
       caption: "Vue d’ensemble de la porte de l’immeuble.",
       width: 1440,
       height: 1080,
+    },
+  ],
+};
+
+const terraceMediaDirectory = "/images/realisations/sainte-anastasie-terrasse";
+
+const terraceProject = {
+  id: "chantier-marche-terrasse",
+  linkTitle: "Voir la réfection de la marche",
+  title: "Réfection d’une marche entre terrasse et piscine",
+  location: "Sainte-Anastasie · Gard",
+  description:
+    "Dépose de l’enduit dégradé de la contremarche, reprise du support et repose d’une dalle descellée. Pose d’un profilé en aluminium, joint souple en pied et finition ton pierre.",
+  photos: [
+    {
+      image: `${terraceMediaDirectory}/marche-renovee.jpg`,
+      title: "Marche après la réfection",
+      alt: "Vue de la marche de terrasse avec la contremarche rénovée ton pierre et le nouveau profilé.",
+      label: "Sainte-Anastasie · Après les travaux",
+      caption: "La contremarche rénovée sur toute sa longueur.",
+      width: 1200,
+      height: 900,
+    },
+    {
+      image: `${terraceMediaDirectory}/contremarche-avant.jpg`,
+      title: "Contremarche avant la réfection",
+      alt: "Vue de la marche et de l’ancien enduit dégradé avant les travaux.",
+      label: "Sainte-Anastasie · Avant les travaux",
+      caption: "État de la marche avant la dépose de l’enduit.",
+      width: 1200,
+      height: 900,
+    },
+    {
+      image: `${terraceMediaDirectory}/dalle-en-cours.jpg`,
+      title: "Reprise du support de la dalle",
+      alt: "Emplacement réparé au mortier avec la dalle mise de côté avant sa repose.",
+      label: "Sainte-Anastasie · Pendant les travaux",
+      caption: "Le support de la dalle descellée a été repris avant la repose.",
+      width: 1200,
+      height: 900,
     },
   ],
 };
@@ -206,6 +255,11 @@ export const initialPhotoCount = ceilingProject.photos.length + illustrations.le
 export const projectReports = [
   { ...nimesProject, offset: initialPhotoCount, video: null },
   { ...alesProject, offset: initialPhotoCount + nimesProject.photos.length },
+  {
+    ...terraceProject,
+    offset: initialPhotoCount + nimesProject.photos.length + alesProject.photos.length,
+    video: null,
+  },
 ];
 
 export const gallery = [
