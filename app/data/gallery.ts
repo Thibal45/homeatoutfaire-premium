@@ -45,6 +45,8 @@ export const ceilingProject = {
 const nimesPhotoDirectory = "/images/realisations/nimes-cuisine-salle-deau";
 
 export const nimesProject = {
+  id: "nimes-project",
+  linkTitle: "Voir le chantier de Nîmes",
   title: "Petits travaux de cuisine et de salle d’eau",
   location: "Nîmes · Gard",
   description:
@@ -134,6 +136,38 @@ export const nimesProject = {
   ],
 };
 
+const alesMediaDirectory = "/images/realisations/ales-serrure";
+
+const alesProject = {
+  id: "chantier-ales",
+  linkTitle: "Voir le chantier d’Alès",
+  title: "Ouverture de porte et remplacement de serrure",
+  location: "Alès · Gard",
+  description:
+    "Dans un immeuble à Alès, ouverture d’une porte verrouillée sans dégât sur la porte, remplacement de la serrure, ajustement et essai de fonctionnement.",
+  video: `${alesMediaDirectory}/essai-serrure.mp4`,
+  photos: [
+    {
+      image: `${alesMediaDirectory}/serrure-remplacee.jpg`,
+      title: "Serrure remplacée",
+      alt: "Serrure noire montée sur la face intérieure de la porte.",
+      label: "Alès · Après le remplacement",
+      caption: "Nouvelle serrure en place après l’ajustement.",
+      width: 1200,
+      height: 1600,
+    },
+    {
+      image: `${alesMediaDirectory}/porte-fermee.jpg`,
+      title: "Porte vue de l’extérieur",
+      alt: "Vue de la porte blanche en position fermée depuis l’extérieur.",
+      label: "Alès · Vue extérieure",
+      caption: "Vue d’ensemble de la porte de l’immeuble.",
+      width: 1440,
+      height: 1080,
+    },
+  ],
+};
+
 export const illustrations = [
   {
     href: "/peinture",
@@ -167,5 +201,15 @@ export const illustrations = [
   },
 ].map((photo) => ({ ...photo, alt: photo.title, label: "Illustration de prestation", kind: "illustration" as const }));
 
-export const nimesPhotoOffset = ceilingProject.photos.length + illustrations.length;
-export const gallery = [...ceilingProject.photos, ...illustrations, ...nimesProject.photos];
+export const initialPhotoCount = ceilingProject.photos.length + illustrations.length;
+
+export const projectReports = [
+  { ...nimesProject, offset: initialPhotoCount, video: null },
+  { ...alesProject, offset: initialPhotoCount + nimesProject.photos.length },
+];
+
+export const gallery = [
+  ...ceilingProject.photos,
+  ...illustrations,
+  ...projectReports.flatMap((project) => project.photos),
+];

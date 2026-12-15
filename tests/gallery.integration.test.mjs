@@ -76,7 +76,7 @@ test("real project and illustration gallery", async t => {
         assert.match(img.className, /h-auto w-full/);
         assert.doesNotMatch(img.className, /object-cover/);
       }
-      assert.equal(document.querySelectorAll('[aria-haspopup="dialog"]').length, 18);
+      assert.equal(document.querySelectorAll('[aria-haspopup="dialog"]').length, 20);
       assert.deepEqual([...document.querySelectorAll('a[aria-label^="Voir les prestations :"]')].map(a => a.getAttribute("href")), ["/peinture", "/menuiserie", "/electricite", "/plomberie", "/entretien-piscine", "/depannage"]);
       assert.match(document.body.textContent, /non des photos de chantiers réalisés/);
       assert.match(article.textContent, /Avant — reconstitution illustrative/);
@@ -151,6 +151,19 @@ test("real project and illustration gallery", async t => {
       await key("Escape");
       await act(async () => new Promise(resolve => setTimeout(resolve, 25)));
       assert.equal(document.activeElement.getAttribute("aria-label"), "Agrandir la réalisation : Cuisine avec l’ancienne plaque");
+    });
+    await t.test("the Alès report has a video and navigation stays within its photos", async () => {
+      const article = document.getElementById("chantier-ales");
+      const details = article.querySelector("details");
+      assert.equal(details.querySelectorAll("figure").length, 2);
+      assert.match(details.querySelector("video source").src, /ales-serrure\/essai-serrure\.mp4$/);
+      details.open = true;
+      await click("Agrandir la réalisation : Porte vue de l’extérieur");
+      await key("ArrowLeft");
+      const dialog = document.querySelector('[role="dialog"]');
+      assert.match(dialog.textContent, /Après le remplacement · 1 \/ 2/);
+      assert.match(dialog.querySelector("img").src, /serrure-remplacee\.jpg$/);
+      await key("Escape");
     });
   } finally { await act(async () => root.unmount()); dom.window.close(); }
 });

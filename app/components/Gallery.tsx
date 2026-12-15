@@ -21,8 +21,8 @@ import {
   ceilingProject,
   gallery,
   illustrations,
-  nimesPhotoOffset,
-  nimesProject,
+  initialPhotoCount,
+  projectReports,
 } from "../data/gallery";
 
 export default function Gallery() {
@@ -34,9 +34,12 @@ export default function Gallery() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const lastOpenedIndex = useRef<number | null>(null);
   const isOpen = selectedIndex !== null;
-  const isNimesPhoto = selectedIndex !== null && selectedIndex >= nimesPhotoOffset;
-  const firstPhotoIndex = isNimesPhoto ? nimesPhotoOffset : 0;
-  const photoCount = isNimesPhoto ? nimesProject.photos.length : nimesPhotoOffset;
+  const activeProject = projectReports.find(
+    ({ offset, photos }) =>
+      selectedIndex !== null && selectedIndex >= offset && selectedIndex < offset + photos.length,
+  );
+  const firstPhotoIndex = activeProject?.offset ?? 0;
+  const photoCount = activeProject?.photos.length ?? initialPhotoCount;
 
   /* =========================================================
      FERMETURE LIGHTBOX
@@ -309,39 +312,65 @@ export default function Gallery() {
             />
           </details>
         </article>
-        <article className="project-feature nimes-project" aria-labelledby="nimes-project-title">
-          <div className="project-showcase">
-            <Image
-              src={nimesProject.photos[0].image}
-              alt={nimesProject.photos[0].alt}
-              width={nimesProject.photos[0].width}
-              height={nimesProject.photos[0].height}
-              sizes="(max-width: 767px) 100vw, 290px"
-              className="nimes-project-cover"
-            />
-            <div className="project-story">
-              <span className="project-location">{nimesProject.location}</span>
-              <h3 id="nimes-project-title">{nimesProject.title}</h3>
-              <p>{nimesProject.description}</p>
+        {projectReports.map((project) => (
+          <article
+            key={project.id}
+            id={project.id}
+            className="project-feature project-report scroll-mt-24"
+            aria-labelledby={`${project.id}-title`}
+          >
+            <div className="project-showcase">
+              <Image
+                src={project.photos[0].image}
+                alt={project.photos[0].alt}
+                width={project.photos[0].width}
+                height={project.photos[0].height}
+                sizes="(max-width: 767px) 100vw, 290px"
+                className="project-report-cover"
+              />
+              <div className="project-story">
+                <span className="project-location">{project.location}</span>
+                <h3 id={`${project.id}-title`}>{project.title}</h3>
+                <p>{project.description}</p>
+              </div>
             </div>
-          </div>
-          <details className="project-photo-details">
-            <summary>
-              Voir le chantier de Nîmes <Plus size={18} aria-hidden="true" />
-            </summary>
-            <ProjectPhotos
-              photos={nimesProject.photos}
-              offset={nimesPhotoOffset}
-              buttonRefs={cardButtonRefs}
-              onOpen={openGallery}
-            />
-            <div className="nimes-project-contact">
-              <Link href="/#devis" className="text-link">
-                Demander un devis <ChevronRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
-          </details>
-        </article>
+            <details className="project-photo-details">
+              <summary>
+                {project.linkTitle}{" "}
+                <Plus size={18} aria-hidden="true" />
+              </summary>
+              <ProjectPhotos
+                photos={project.photos}
+                offset={project.offset}
+                buttonRefs={cardButtonRefs}
+                onOpen={openGallery}
+              />
+              {project.video && (
+                <div className="project-report-contact">
+                  <h4 className="mb-2 font-semibold">Essai de la serrure après la pose</h4>
+                  <video
+                    className="h-auto w-full max-w-60 rounded-lg"
+                    width={720}
+                    height={1280}
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={project.photos[0].image}
+                    aria-label="Ouverture et fermeture de la porte après le remplacement de la serrure"
+                  >
+                    <source src={project.video} type="video/mp4" />
+                    <a href={project.video}>Voir la vidéo de l’essai</a>
+                  </video>
+                </div>
+              )}
+              <div className="project-report-contact">
+                <Link href="/#devis" className="text-link">
+                  Demander un devis <ChevronRight size={18} aria-hidden="true" />
+                </Link>
+              </div>
+            </details>
+          </article>
+        ))}
         <details className="illustration-details">
           <summary>
             <span>
@@ -629,7 +658,7 @@ function ProjectPhotos({
   buttonRefs,
   onOpen,
 }: {
-  photos: typeof nimesProject.photos;
+  photos: (typeof projectReports)[number]["photos"];
   offset: number;
   buttonRefs: RefObject<Array<HTMLButtonElement | null>>;
   onOpen: (index: number) => void;
